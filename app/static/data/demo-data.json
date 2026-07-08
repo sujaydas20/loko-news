@@ -1,0 +1,120 @@
+{
+  "stats": {
+    "totalReports": 18420,
+    "activeUsers": 7350,
+    "roadsCovered": 1280,
+    "alertsToday": 286
+  },
+  "alerts": [
+    {
+      "id": "alert-1",
+      "type": "Accident",
+      "severity": "High",
+      "title": "Accident near Pune Station",
+      "location": "Pune Station Road",
+      "description": "Two lanes blocked, emergency vehicle movement reported.",
+      "verified": 92,
+      "time": "4 min ago",
+      "x": 34,
+      "y": 42
+    },
+    {
+      "id": "alert-2",
+      "type": "Traffic",
+      "severity": "Medium",
+      "title": "Heavy traffic in Hinjewadi",
+      "location": "Phase 1 signal",
+      "description": "Slow-moving traffic toward IT Park, expected delay 18 minutes.",
+      "verified": 81,
+      "time": "9 min ago",
+      "x": 61,
+      "y": 50
+    },
+    {
+      "id": "alert-3",
+      "type": "Flood",
+      "severity": "High",
+      "title": "Flood warning near bridge",
+      "location": "Mula River bridge",
+      "description": "Waterlogging near underpass, bikes advised to avoid route.",
+      "verified": 88,
+      "time": "13 min ago",
+      "x": 73,
+      "y": 32
+    },
+    {
+      "id": "alert-4",
+      "type": "Road Damage",
+      "severity": "Low",
+      "title": "Pothole on FC Road",
+      "location": "FC Road junction",
+      "description": "Left lane has broken surface after drainage work.",
+      "verified": 67,
+      "time": "25 min ago",
+      "x": 48,
+      "y": 68
+    }
+  ],
+  "trafficStatus": [
+    {
+      "label": "City Flow",
+      "value": "76%",
+      "trend": "+12%",
+      "tone": "cyan"
+    },
+    {
+      "label": "High Risk Zones",
+      "value": "08",
+      "trend": "-3",
+      "tone": "rose"
+    },
+    {
+      "label": "Avg Delay",
+      "value": "11m",
+      "trend": "-4m",
+      "tone": "violet"
+    }
+  ],
+  "recentReports": [
+    {
+      "user": "Aarav",
+      "badge": "Road Hero",
+      "type": "Accident",
+      "place": "Pune Station",
+      "time": "4 min ago"
+    },
+    {
+      "user": "Nisha",
+      "badge": "City Helper",
+      "type": "Traffic",
+      "place": "Hinjewadi",
+      "time": "9 min ago"
+    },
+    {
+      "user": "Kabir",
+      "badge": "Traffic Warrior",
+      "type": "Flood",
+      "place": "Mula bridge",
+      "time": "13 min ago"
+    }
+  ],
+  "leaderboard": [
+    {
+      "name": "Aarav",
+      "points": 3450
+    },
+    {
+      "name": "Nisha",
+      "points": 2890
+    },
+    {
+      "name": "Kabir",
+      "points": 2440
+    }
+  ],
+  "notifications": [
+    "High severity accident verified near Pune Station",
+    "Flood alert confidence crossed 85%",
+    "Three new reports added near your area"
+  ]
+}

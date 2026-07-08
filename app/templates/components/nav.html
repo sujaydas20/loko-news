@@ -1,0 +1,25 @@
+<header class="sticky top-0 z-50 border-b border-white/10 bg-midnight/70 backdrop-blur-2xl">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <a href="{{ url_for('landing') }}" class="group flex items-center gap-3">
+      <span class="grid h-11 w-11 place-items-center rounded-2xl border border-cyanx/40 bg-cyanx/10 text-sm font-black text-cyanx shadow-neon">LN</span>
+      <span class="text-lg font-black tracking-tight">LOCO NEWS</span>
+    </a>
+    <div class="hidden items-center gap-2 md:flex">
+      <a class="nav-pill" href="{{ url_for('landing') }}#features">Features</a>
+      <a class="nav-pill" href="{{ url_for('landing') }}#map-preview">Map Preview</a>
+      <a class="nav-pill" href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+    <a class="hidden rounded-full bg-cyanx px-5 py-2.5 text-sm font-black text-midnight shadow-neon transition hover:-translate-y-0.5 md:inline-flex" href="{{ url_for('dashboard') }}">Launch Demo</a>
+    <button class="rounded-full border border-white/10 p-2 md:hidden" data-mobile-menu-button aria-label="Open navigation">
+      <span class="block h-0.5 w-5 bg-white"></span>
+      <span class="mt-1.5 block h-0.5 w-5 bg-white"></span>
+    </button>
+  </nav>
+  <div class="hidden border-t border-white/10 bg-midnight px-4 py-4 md:hidden" data-mobile-menu>
+    <div class="grid gap-2">
+      <a class="mobile-nav-pill" href="{{ url_for('landing') }}#features">Features</a>
+      <a class="mobile-nav-pill" href="{{ url_for('landing') }}#map-preview">Map Preview</a>
+      <a class="mobile-nav-pill" href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+  </div>
+</header>

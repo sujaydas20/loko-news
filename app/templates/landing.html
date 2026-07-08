@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}LOCO NEWS | Road Alert Prototype{% endblock %}
+
+{% block body %}
+{% include "components/nav.html" %}
+
+<main>
+  <section class="relative isolate min-h-[92vh] overflow-hidden">
+    <canvas id="smartCityCanvas" class="absolute inset-0 -z-10 h-full w-full"></canvas>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-midnight/10 via-midnight/55 to-midnight"></div>
+    <div class="mx-auto grid min-h-[92vh] max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_0.78fr] lg:px-8">
+      <div class="fade-in">
+        <div class="inline-flex items-center gap-2 rounded-full border border-cyanx/30 bg-cyanx/10 px-4 py-2 text-sm font-bold text-cyanx shadow-neon backdrop-blur">
+          <span class="h-2 w-2 rounded-full bg-cyanx shadow-[0_0_18px_#20f6ff]"></span>
+          Smart city traffic intelligence prototype
+        </div>
+        <h1 class="mt-6 max-w-5xl text-5xl font-black leading-[0.92] tracking-tight sm:text-7xl lg:text-8xl">
+          Real-Time Road Alerts Powered by Community
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300 sm:text-xl">
+          A futuristic dashboard concept for reporting accidents, traffic jams, floods, construction zones, and dangerous road conditions in seconds.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="{{ url_for('dashboard') }}" class="primary-action">Get Started</a>
+          <a href="{{ url_for('dashboard') }}?report=1" class="secondary-action">Report Alert</a>
+        </div>
+      </div>
+
+      <div class="hero-orbit fade-in delay-150">
+        <div class="glass-card p-5">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-black uppercase tracking-[0.2em] text-cyanx">Live Pulse</p>
+              <h2 class="text-2xl font-black">Pune road grid</h2>
+            </div>
+            <span class="rounded-full border border-rosepulse/40 bg-rosepulse/10 px-3 py-1 text-xs font-black text-rosepulse">High alert</span>
+          </div>
+          <div class="mini-map h-[27rem]">
+            <div class="route route-a"></div>
+            <div class="route route-b"></div>
+            <div class="route route-c"></div>
+            <span class="demo-pin accident" style="left: 35%; top: 42%"></span>
+            <span class="demo-pin traffic" style="left: 62%; top: 55%"></span>
+            <span class="demo-pin flood" style="left: 73%; top: 31%"></span>
+            <div class="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/10 bg-black/35 p-4 backdrop-blur-xl">
+              <p class="font-black text-white">Accident near Pune Station</p>
+              <p class="mt-1 text-sm text-slate-300">92% community verified · reroute suggested</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section-wrap">
+    <div class="section-heading">
+      <p class="section-kicker">Prototype features</p>
+      <h2>Built to feel like a real smart-city product.</h2>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {% set features = [
+        ("Live Traffic Alerts", "Realtime-looking road signals with severity and trust indicators."),
+        ("Accident Reporting", "A clean report modal for image, type, severity, location, and notes."),
+        ("Smart Notifications", "Notification bell and demo alert feed for important updates."),
+        ("GPS Location Tracking", "Location field and map-first UI prepared for geolocation testing."),
+        ("Community Verification", "Verification percentages and contributor signals on every alert."),
+        ("AI Ready System", "Visual placeholders for prediction, route warnings, and risk scoring.")
+      ] %}
+      {% for title, body in features %}
+        <article class="feature-card reveal">
+          <div class="feature-index">0{{ loop.index }}</div>
+          <h3>{{ title }}</h3>
+          <p>{{ body }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="map-preview" class="section-wrap">
+    <div class="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="reveal">
+        <p class="section-kicker">Live map preview</p>
+        <h2 class="section-title">Fake map UI for fast UX testing.</h2>
+        <p class="mt-5 text-lg leading-8 text-slate-300">
+          Accident markers, traffic markers, flood zones, and route warnings are rendered as a polished static prototype without a Maps API key.
+        </p>
+      </div>
+      <div class="glass-card reveal p-4">
+        <div id="landingMap" class="demo-map min-h-[32rem]"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <div class="grid gap-4 md:grid-cols-4" data-counter-scope>
+      <div class="stat-tile"><span data-counter="18420">0</span><small>Total Reports</small></div>
+      <div class="stat-tile"><span data-counter="7350">0</span><small>Active Users</small></div>
+      <div class="stat-tile"><span data-counter="1280">0</span><small>Roads Covered</small></div>
+      <div class="stat-tile"><span data-counter="286">0</span><small>Alerts Today</small></div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-white/10 px-4 py-10 sm:px-6 lg:px-8">
+  <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1fr_auto_auto]">
+    <div>
+      <p class="text-xl font-black">LOCO NEWS</p>
+      <p class="mt-2 max-w-md text-sm leading-6 text-slate-400">Frontend prototype for a smart road alert and community traffic reporting platform.</p>
+    </div>
+    <div>
+      <p class="footer-title">About</p>
+      <a class="footer-link" href="#features">Features</a>
+      <a class="footer-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+    <div>
+      <p class="footer-title">Contact</p>
+      <p class="footer-link">hello@loconews.test</p>
+      <div class="mt-3 flex gap-2">
+        <span class="social-dot">X</span>
+        <span class="social-dot">in</span>
+        <span class="social-dot">◎</span>
+      </div>
+    </div>
+  </div>
+</footer>
+{% endblock %}

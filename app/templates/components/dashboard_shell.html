@@ -1,0 +1,21 @@
+<aside class="dashboard-sidebar" data-sidebar>
+  <a href="{{ url_for('landing') }}" class="mb-6 flex items-center gap-3 px-3">
+    <span class="grid h-11 w-11 place-items-center rounded-2xl border border-cyanx/40 bg-cyanx/10 text-sm font-black text-cyanx">LN</span>
+    <span class="font-black">LOCO NEWS</span>
+  </a>
+  {% set items = [
+    ("Dashboard", "dashboard"),
+    ("Map Alerts", "map"),
+    ("Create Report", "report"),
+    ("Notifications", "notifications"),
+    ("Leaderboard", "leaderboard"),
+    ("Profile", "profile"),
+    ("Settings", "settings")
+  ] %}
+  {% for label, key in items %}
+    <button class="side-link {{ 'active' if loop.first else '' }}" data-side-key="{{ key }}" type="button">
+      <span class="side-dot"></span>
+      {{ label }}
+    </button>
+  {% endfor %}
+</aside>

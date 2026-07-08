@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050816">
+    <title>{% block title %}LOCO NEWS{% endblock %}</title>
+    <script>
+      window.tailwind = window.tailwind || {};
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Inter", "ui-sans-serif", "system-ui"],
+              sans: ["Inter", "ui-sans-serif", "system-ui"]
+            },
+            colors: {
+              midnight: "#050816",
+              panel: "#0b1022",
+              cyanx: "#20f6ff",
+              violetx: "#a855f7",
+              rosepulse: "#ff4d8d"
+            },
+            boxShadow: {
+              neon: "0 0 48px rgba(32, 246, 255, 0.28)",
+              violet: "0 0 54px rgba(168, 85, 247, 0.26)"
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body class="min-h-screen bg-midnight font-sans text-white antialiased">
+    <div class="fixed inset-0 -z-20 bg-[radial-gradient(circle_at_20%_10%,rgba(32,246,255,0.18),transparent_24rem),radial-gradient(circle_at_84%_8%,rgba(168,85,247,0.18),transparent_22rem),linear-gradient(180deg,#050816,#08101f_42%,#050816)]"></div>
+    <div class="city-grid fixed inset-0 -z-10 opacity-50"></div>
+    {% block body %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/prototype.js') }}" defer></script>
+  </body>
+</html>

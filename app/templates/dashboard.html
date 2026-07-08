@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Prototype | LOCO NEWS{% endblock %}
+
+{% block body %}
+<div class="dashboard-shell">
+  {% include "components/dashboard_shell.html" %}
+
+  <main class="dashboard-main">
+    <header class="topbar">
+      <button class="rounded-2xl border border-white/10 bg-white/5 p-3 lg:hidden" data-sidebar-toggle aria-label="Open sidebar">
+        <span class="block h-0.5 w-5 bg-white"></span>
+        <span class="mt-1.5 block h-0.5 w-5 bg-white"></span>
+      </button>
+      <div class="relative flex-1">
+        <input id="dashboardSearch" class="search-control" placeholder="Search alerts, reports, roads">
+        <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500">⌕</span>
+      </div>
+      <button class="notification-button" data-notification-button>
+        <span class="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-rosepulse shadow-[0_0_14px_#ff4d8d]"></span>
+        🔔
+      </button>
+      <div class="user-chip">
+        <span class="avatar">A</span>
+        <div class="hidden sm:block">
+          <p class="text-sm font-black">Aarav</p>
+          <p class="text-xs text-slate-400">Road Hero</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="emergency-banner reveal">
+      <div>
+        <p class="text-xs font-black uppercase tracking-[0.2em] text-rosepulse">Emergency alert</p>
+        <h1 class="mt-1 text-2xl font-black">Flood warning near bridge</h1>
+        <p class="mt-1 text-sm text-slate-300">High-risk waterlogging detected in demo data. Avoid low-lying route segments.</p>
+      </div>
+      <button class="secondary-action shrink-0" data-open-report>Report Alert</button>
+    </section>
+
+    <section class="mt-6 grid gap-6 xl:grid-cols-[1fr_25rem]">
+      <div class="space-y-6">
+        <div class="glass-card p-4 reveal">
+          <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="section-kicker">Interactive fake map</p>
+              <h2 class="text-2xl font-black">Road alert command view</h2>
+            </div>
+            <div class="flex gap-2 overflow-x-auto">
+              <button class="filter-chip active" data-filter="all">All</button>
+              <button class="filter-chip" data-filter="Accident">Accident</button>
+              <button class="filter-chip" data-filter="Traffic">Traffic</button>
+              <button class="filter-chip" data-filter="Flood">Flood</button>
+            </div>
+          </div>
+          <div id="dashboardMap" class="demo-map min-h-[35rem]"></div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3" id="trafficStatus"></div>
+
+        <div class="glass-card p-5 reveal">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-xl font-black">Recent reports</h2>
+            <span class="rounded-full border border-cyanx/30 bg-cyanx/10 px-3 py-1 text-xs font-black text-cyanx">Live demo</span>
+          </div>
+          <div id="recentReports" class="space-y-3">
+            <div class="skeleton h-16"></div>
+            <div class="skeleton h-16"></div>
+            <div class="skeleton h-16"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="space-y-6">
+        <div class="glass-card p-5 reveal">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 class="text-xl font-black">Nearby alerts</h2>
+            <span id="alertCount" class="text-sm font-black text-cyanx">0</span>
+          </div>
+          <div id="nearbyAlerts" class="space-y-3">
+            <div class="skeleton h-28"></div>
+            <div class="skeleton h-28"></div>
+            <div class="skeleton h-28"></div>
+          </div>
+        </div>
+
+        <div class="glass-card p-5 reveal">
+          <h2 class="text-xl font-black">Leaderboard</h2>
+          <div id="leaderboard" class="mt-4 space-y-3"></div>
+        </div>
+
+        <div class="glass-card p-5 reveal">
+          <h2 class="text-xl font-black">Notifications</h2>
+          <div id="notifications" class="mt-4 space-y-3"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</div>
+
+<div id="reportModal" class="modal-shell hidden" aria-hidden="true">
+  <div class="modal-backdrop" data-close-report></div>
+  <section class="modal-card">
+    <div class="mb-5 flex items-start justify-between gap-4">
+      <div>
+        <p class="section-kicker">Prototype modal</p>
+        <h2 class="text-3xl font-black">Submit road alert</h2>
+      </div>
+      <button class="rounded-full border border-white/10 px-3 py-2 text-slate-300 hover:text-white" data-close-report>✕</button>
+    </div>
+    <form id="reportForm" class="space-y-4">
+      <label class="form-label">Upload image
+        <input class="form-control" type="file" accept="image/*">
+      </label>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="form-label">Report type
+          <select class="form-control" name="type">
+            <option>Accident</option>
+            <option>Traffic</option>
+            <option>Flood</option>
+            <option>Construction</option>
+            <option>Road Damage</option>
+          </select>
+        </label>
+        <label class="form-label">Severity
+          <select class="form-control" name="severity">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </label>
+      </div>
+      <label class="form-label">Description
+        <textarea class="form-control min-h-32" name="description" placeholder="Describe the road condition for nearby users."></textarea>
+      </label>
+      <label class="form-label">Current location
+        <input class="form-control" name="location" value="Pune, Maharashtra">
+      </label>
+      <button class="primary-action w-full" type="submit">Submit Demo Report</button>
+      <p id="reportFeedback" class="text-sm font-bold"></p>
+    </form>
+  </section>
+</div>
+{% endblock %}
